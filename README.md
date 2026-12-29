@@ -114,6 +114,10 @@ $$
 - XFOIL tends to predict too much maximum lift. For the SD7032 it is 4-7% above UIUC wind tunnel tests, so `clMaxFactor` lowers it by 5%.
 - Trim drag and propwash over the wing are not modeled. The motor runs at the one winding temperature you set.
 - The best way to improve accuracy is to measure top speed and current in flight, then adjust `dragCrudFactor` until they match.
+- The current version only supports APC prop data files. If you want to use another propeller you'll need to modify an existing APC file or modify the code.
+
+
+Some of the modelers were compiled from another project and repurposed for this more general performance modeler. Some of the comments and code might not make sense or be relevant within them as a result.
 
 ## Sources
 
