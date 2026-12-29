@@ -19,7 +19,7 @@ downloadSha256 = "e13e8fe5cc38d8ac2626e9d3b17643bdcfaa63791619f042afdaa7cd103bcb
 
 defaultReynolds = [50e3, 75e3, 100e3, 150e3, 200e3, 300e3, 400e3, 600e3, 800e3, 1000e3, 1500e3, 2000e3, 3000e3]
 alphaMin, alphaMax = -6.0, 20.0
-runVersion = "1"  # change this when the XFOIL setup below changes, so old polars are not reused
+runVersion = "1" # change this when the XFOIL setup below changes, so old polars are not reused
 
 
 class XfoilError(RuntimeError):
@@ -65,7 +65,7 @@ def downloadXfoil(toolFolder: str) -> str:
     return os.path.abspath(exePath)
 
 
-# Airfoil coordinates, always returned trailing edge -> top -> nose -> bottom
+# Airfoil coordinates
 def nacaCoordinates(digits: str, pointCount: int = 80):
     camber, camberPos, thickness = int(digits[0]) / 100.0, int(digits[1]) / 10.0, int(digits[2:]) / 100.0
     if thickness <= 0 or (camber > 0) != (camberPos > 0):
@@ -96,7 +96,7 @@ def readCoordinates(datPath: str):
                     points.append((float(parts[0]), float(parts[1])))
             except ValueError:
                 continue
-    if points and points[0][0] > 1.5 and points[0][1] > 1.5:  # Lednicer format: point counts, then each surface
+    if points and points[0][0] > 1.5 and points[0][1] > 1.5: # Lednicer format: point counts, then each surface
         topCount = int(points[0][0])
         top, bottom = points[1:topCount + 1], points[topCount + 1:]
         points = top[::-1] + (bottom[1:] if bottom and bottom[0] == top[0] else bottom)
@@ -138,7 +138,7 @@ def readPolar(path: str):
     try:
         with open(path, "r", errors="ignore") as fileHandle:
             lines = fileHandle.readlines()
-    except OSError:  # not written yet, or locked while XFOIL writes to it
+    except OSError: # not written yet, or locked while XFOIL writes to it
         return rows
     for line in lines:
         try:
@@ -189,7 +189,6 @@ def runSweep(xfoilExe, points, reynolds, ncrit, alphaEnd, alphaStep, patienceS=5
 
 
 def trimAtStall(rows):
-    """Cuts a polar at its first stall. Past that, XFOIL lift can climb again and give a false CLmax."""
     kept, peak = {}, -math.inf
     for alpha in sorted(a for a in rows if a >= 0):
         if kept and alpha - max(kept) > 1.01:
@@ -206,12 +205,12 @@ def isLevelingOff(rows) -> bool:
     if last < 6:
         return False
     before = max(a for a in rows if a <= last - 1.0)
-    return (rows[last][1] - rows[before][1]) / (last - before) < 0.05  # about half the normal slope per degree
+    return (rows[last][1] - rows[before][1]) / (last - before) < 0.05 # about half the normal slope per degree
 
 
 def runPolar(xfoilExe, points, reynolds, ncrit, symmetric):
     best = {}
-    for alphaStep in (0.5, 0.25, 0.2):  # smaller steps help when XFOIL stops early
+    for alphaStep in (0.5, 0.25, 0.2): # smaller steps help when XFOIL stops early
         rows, stalled = trimAtStall(runSweep(xfoilExe, points, reynolds, ncrit, alphaMax, alphaStep))
         if stalled or max(rows, default=0.0) > max(best, default=0.0):
             best = rows
@@ -241,7 +240,6 @@ def writePolar(path, name, reynolds, ncrit, rows):
 
 def preparePolars(airfoil: str, cacheFolder: str, projectFolder: str = "", xfoilPath: str = "", ncrit: float = 9.0,
                   mustBeSymmetric: bool = False, reynoldsList=None):
-    """Returns (polar folder, coordinate file). XFOIL only runs for polars that are not saved yet."""
     name, points = loadAirfoil(airfoil)
     if mustBeSymmetric and not isSymmetric(points):
         raise XfoilError(f"{name} is not symmetric, and the tail model needs a symmetric airfoil.")
