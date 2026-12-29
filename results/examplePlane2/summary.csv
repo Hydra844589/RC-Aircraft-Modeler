@@ -1,0 +1,38 @@
+section,item,value,unit
+Aircraft,Wing area,4.375,ft2
+Aircraft,Aspect ratio,5.7143,
+Aircraft,Wing loading,36.5714,oz/ft2
+Aircraft,Static thrust to weight,0.9698,
+Speed,"Stall speed, clean",27.3851,mph
+Speed,"Stall speed, flaps",27.3851,mph
+Speed,"Top speed, full battery",77.8332,mph
+Speed,"Top speed, half battery",71.3246,mph
+Takeoff and climb,Ground roll,38.7938,ft
+Takeoff and climb,Distance to clear 50 ft,262.6418,ft
+Takeoff and climb,Best climb rate,2110.0668,ft/min
+Takeoff and climb,Best climb speed,45.0,mph
+Takeoff and climb,Battery used,69.7765,mAh
+Range and endurance,Longest range,20.1549,miles
+Range and endurance,Speed for longest range,34.0,mph
+Range and endurance,Longest endurance,36.5606,min
+Range and endurance,Speed for longest endurance,33.0,mph
+Cruise,Speed,34.0,mph
+Cruise,Range,20.1549,miles
+Cruise,Endurance,35.5675,min
+Cruise,Throttle at start,46.886,%
+Cruise,Average current draw,4.3358,A
+Cruise,Battery power at start,134.4022,W
+Cruise,Battery used in cruise,2570.2235,mAh
+Cruise,Battery used per mile,127.5235,mAh/mile
+Full throttle,Static current,32.3773,A
+Full throttle,Peak current,34.9494,A
+Full throttle,Current at top speed,25.0634,A
+Full throttle,Peak battery discharge,10.5907,C
+Turns,Best sustained turn rate,89.0959,deg/s
+Turns,Speed for that turn,57.0,mph
+Turns,Bank for that turn,76.099,deg
+Turns,Load factor in that turn,4.1624,g
+Turns,Tightest sustained radius,53.7616,ft
+Turns,Speed for that radius,57.0,mph
+Turns,Best momentary turn rate,109.3504,deg/s
+Turns,Speed for momentary turn,68.0,mph
