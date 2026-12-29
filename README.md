@@ -1,2 +1,73 @@
 # RC-Aircraft-Modeler
-A series of modelers that can predict scale aircraft performance. 
+
+Predicts how an electric RC airplane will fly from its size, weight, motor, prop and battery.
+
+Can Predict
+- Stall speed, top speed, takeoff distance and climb rate
+- Range and endurance at every speed
+- Throttle, current draw and battery use
+- Turn rate, radius and g load at any speed and bank angle
+
+To use
+1. Install Python 3.12 or newer.
+2. Download this repository and open a terminal in its folder.
+3. Install the requirements: `python -m pip install -r requirements.txt`
+4. Run it: `python RunAircraft.py`
+
+It runs as downloaded with a made-up example plane and takes a few seconds.
+
+`RunAircraft.py` Predicts the performance of a whole aircraft 
+`RunMotor.py` Tests one motor, prop and battery, and draws an efficiency map 
+
+Using your own aircraft
+Edit only the settings in `RunAircraft.py`. Every setting is at the top, with units.
+
+1. Define characteristics: wing span and chords, tail sizes, and takeoff weight.
+2. Pick the motor: use a name from `data/motors/MotorData.csv`, or add a row for yours.
+3. Pick the prop: point `propFile` at an APC `PER3_*.dat` performance file. *NOTE, currently only APC prop files are supported
+4. Set the battery: cells, capacity and how much of it you are planning to use.
+5. Pick the airfoils* give a `.dat` coordinate file or a 4-digit NACA name such as `"NACA 2412"`. See below.
+6. Set the fuselage drag: enter an area and drag coefficient, or point `fuselageDragCsv` at an ANSYS or OpenVSP file.
+
+Change `aircraftName` to keep results from different setups.
+
+Airfoils and XFOIL
+The script runs [XFOIL](https://web.mit.edu/drela/Public/web/xfoil/) for you, so there are no polars to make by hand.
+
+- SD7032 and NACA 0009 are already solved, so XFOIL is not needed to try the script.
+- On Windows, the first new airfoil downloads XFOIL 6.99 from MIT into the `xfoil` folder and checks the file.
+- On Mac or Linux, install XFOIL yourself and set `xfoilPath`. The Ubuntu and Debian package can crash on start. If it does, build XFOIL from the MIT source.
+- A new airfoil is solved at 13 Reynolds numbers from 50,000 to 3,000,000. Results are saved in `data/airfoils/polars`, so later runs are instant.
+- `ncrit` sets how smooth the air and wing are. Use 9 for a clean wing in calm air, and about 5 for a rough wing or gusty air.
+
+Results
+Saved in `results/<aircraftName>`:
+`summary.csv` The numbers printed on screen 
+`levelFlight.csv`, `levelFlight.png` Drag, throttle, current, range and endurance at each speed
+`turnTable.csv` Every speed and bank angle you define
+`turnLimits.csv`, `turns.png` The hardest turn possible at each speed
+
+Each row of the turn table has a status:
+`sustained` The motor can hold speed and height through the turn
+`loses speed` | The turn is possible, but the plane slows down even at full throttle
+`stall` The wing cannot make enough lift
+`over g limit` More load than `maxLoadFactor` allows
+
+Limits
+- Certain settings ` have a large effect. `dragCrudFactor` and `fuselageCd` matter most for top speed and range.
+- The motor model has not been checked against a thrust stand yet (I plan to build a setup at some point and will update this page once verified). Motor inductance matters most, it is estimated from the datasheet so measure it if you can. Enter half of an LCR meter reading across two motor wires.
+- Drag rises at low lift, this is included from the XFOIL polars.
+- Range is for still air, after takeoff and climb.
+- XFOIL tends to predict too much maximum lift. For the SD7032 it is 4-7% above UIUC wind tunnel tests, so `clMaxFactor` lowers it by 5%.
+- Trim drag and propwash over the wing are not modeled. The motor runs at the one winding temperature you set.
+- The best way to improve accuracy is to measure top speed and current in flight, then adjust `dragCrudFactor` until they match.
+
+Sources
+- Aerodynamic and performance methods: Gudmundsson, *General Aviation Aircraft Design*
+- Airfoil data: XFOIL 6.99 by Mark Drela and Harold Youngren (GPL), run as a separate program
+- Wind tunnel comparison: Selig et al., *Summary of Low-Speed Airfoil Data, Vol. 1*, UIUC Low-Speed Airfoil Tests
+- Prop data: APC Propellers performance files
+And about a dozen others I don't feel like putting here 
+
+If you have any questions, comments, or suggestions feel free to email me at hydra@draconis-systems.com 
+Thanks for stopping by :D
