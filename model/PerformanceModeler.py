@@ -73,8 +73,6 @@ class AircraftSettings:
 
 
 class Aircraft:
-    """Lift and drag at any speed, re-evaluated at that speed's Reynolds number."""
-
     def __init__(self, s: AircraftSettings):
         self.s = s
         root, tip = s.wingRootChordIn / 12.0, s.wingTipChordIn / 12.0
@@ -133,8 +131,6 @@ class Aircraft:
 
 
 class Powertrain:
-    """Motor, prop, ESC and battery at any speed, throttle and state of charge."""
-
     def __init__(self, s: AircraftSettings, rho: float):
         self.s = s
         self.motor = findMotor(loadMotors(s.motorCsv), s.motorName, s.motorKv)
@@ -167,7 +163,6 @@ class Powertrain:
             totalEfficiencyPct=100.0 * thrustLbf * speedMph * mphToFps * 1.355818 / batteryW)
 
     def holdThrust(self, speedMph: float, thrustLbf: float, soc: float):
-        """Throttle that makes exactly this thrust, or None if full throttle is not enough."""
         full = self.operate(speedMph, 1.0, soc)
         if full is None or full.thrustLbf < thrustLbf:
             return None
@@ -203,7 +198,6 @@ class Powertrain:
 
 
 def findTopSpeed(aircraft: Aircraft, curve: ThrustAvailable, stallMph: float) -> float:
-    """Highest speed where full-throttle thrust still equals drag. 0 = cannot hold level flight."""
     speed, top = stallMph, 0.0
     while speed <= curve.maxSpeedMph:
         if curve.thrustLbfAt(speed) >= aircraft.dragLbf(speed):
@@ -223,7 +217,6 @@ def findTopSpeed(aircraft: Aircraft, curve: ThrustAvailable, stallMph: float) ->
 
 def cruiseOnBattery(aircraft: Aircraft, powertrain: Powertrain, speedMph: float, startSoc: float,
                     endSoc: float, steps: int = 8):
-    """Holds one speed while the battery drains. Current rises as the voltage falls."""
     drag = aircraft.dragLbf(speedMph)
     points = []
     for i in range(steps + 1):
