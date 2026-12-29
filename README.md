@@ -6,7 +6,7 @@ Predicts RC aircraft performance based on defined parameters
 - Stall speed, top speed, takeoff distance and climb rate
 - Range and endurance at every speed
 - Throttle, current draw and battery use
-- Turn rate, radius and g-load at any speed and bank angle
+- Turn rate, radius and g load at any speed and bank angle
 
 ## Guide
 
@@ -15,7 +15,7 @@ Predicts RC aircraft performance based on defined parameters
 3. Install the requirements: `python -m pip install -r requirements.txt`
 4. Run it: `python RunAircraft.py`
 
-It runs as downloaded with a made-up example plane and takes a few seconds.
+It runs as downloaded with a made up example plane and takes a few seconds.
 
 | Script | Function |
 |---|---|
@@ -30,7 +30,7 @@ Edit only the settings in `RunAircraft.py`. Every setting is at the top, with un
 2. **Motor Selection:** use a name from `data/motors/MotorData.csv`, or add a row for yours.
 3. **Select a prop:** point `propFile` at an APC `PER3_*.dat` performance file. Note current version only supports APC prop files.
 4. **Battery Metrics:** cells, capacity, and target battery ussage.
-5. **Airfoil Selection:** give a `.dat` coordinate file or a 4-digit NACA name such as `"NACA 2412"`. See below.
+5. **Airfoil Selection:** give a `.dat` coordinate file or a 4 digit NACA name such as `"NACA 2412"`. See below.
 6. **Fuselage drag:** enter an area and drag coefficient, or point `fuselageDragCsv` at an ANSYS or OpenVSP file.
 
 Change `aircraftName` to keep results from different setups.
