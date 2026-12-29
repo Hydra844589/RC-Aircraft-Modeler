@@ -108,7 +108,7 @@ def parseAnsysDragCsv(path: str) -> FuselagePolar:
     alphaWords = ("aoa", "alpha", "angle", "degree", "rotat", "pitch", "attack")
     alphaCol = next((k for k, t in meaning.items()
                      if k != dragCol and any(w in t for w in alphaWords)), None)
-    # Two-parameter file where only one column was recognised: the other one is the answer.
+    # Two-parameter file where only one column was recognised the other one is the answer.
     if len(meaning) == 2:
         if dragCol is not None and alphaCol is None:
             alphaCol = next(k for k in meaning if k != dragCol)
