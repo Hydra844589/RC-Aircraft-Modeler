@@ -44,13 +44,13 @@ def interpolate1d(x, xs, ys):
 class AirfoilPolarPoint:
     reynolds: float
     mach: float
-    clAlpha: float           # per radian
-    alphaZeroLift: float      # radians
+    clAlpha: float # per radian
+    alphaZeroLift: float # radians
     clZero: float
     clMax: float
     cdMin: float
     cMac: float
-    bucketCls: list = field(default_factory=list)  # low-lift side of the drag curve, up to minimum drag
+    bucketCls: list = field(default_factory=list) # low-lift side of the drag curve, up to minimum drag
     bucketCds: list = field(default_factory=list)
 
     def lowLiftDragRise(self, cl: float) -> float:
@@ -348,9 +348,9 @@ class WingGeometry:
     yMgc: float = field(init=False)
 
     def __post_init__(self):
-        self.wingArea = self.span ** 2 / self.aspectRatio  # Eq 9-28, rearranged
+        self.wingArea = self.span ** 2 / self.aspectRatio # Eq 9-28, rearranged
         self.chordRoot = 2 * self.wingArea / ((1 + self.taperRatio) * self.span)  # Eq 9-32
-        self.chordTip = self.taperRatio * self.chordRoot  # Eq 9-10
+        self.chordTip = self.taperRatio * self.chordRoot # Eq 9-10
         self.chordMgc = (2.0 / 3.0) * self.chordRoot * (
             1 + self.taperRatio + self.taperRatio ** 2
         ) / (1 + self.taperRatio)
@@ -452,7 +452,7 @@ class WingModeler:
         clAlpha = 2 * math.pi * g.aspectRatio / (2 + math.sqrt(inner))
         clAlphaPerDeg = math.radians(clAlpha)
 
-        clZero = abs(airfoil.alphaZeroLift) * clAlpha  # Eq 9-67
+        clZero = abs(airfoil.alphaZeroLift) * clAlpha # Eq 9-67
 
         datcomInfo = None
         if self.lepPercent is not None:
@@ -468,11 +468,11 @@ class WingModeler:
             )
             method = "datcom"
         else:
-            clMaxZero = 0.9 * self.clMaxFactor * airfoil.clMax  # Eq 9-78
+            clMaxZero = 0.9 * self.clMaxFactor * airfoil.clMax # Eq 9-78
             alphaStallDeg = math.degrees(clMaxZero / clAlpha + airfoil.alphaZeroLift)
             method = "rapid"
 
-        oswaldE = 1.78 * (1 - 0.045 * g.aspectRatio ** 0.68) - 0.64  # Section 9.5.12
+        oswaldE = 1.78 * (1 - 0.045 * g.aspectRatio ** 0.68) - 0.64 # Section 9.5.12
         inducedDragK = 1.0 / (math.pi * g.aspectRatio * oswaldE)
 
         return WingReport(
