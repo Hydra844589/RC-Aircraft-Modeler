@@ -48,9 +48,9 @@ escIdleW = 2.0
 
 # conditions
 altitudeFt = 0.0
-airTempF = 77.0                      # only used to solve winding temperature
-windingTempF = 176.0                 # None = solve for it (slower)
-runTimeS = None                      # with windingTempF = None, None = fully warmed up
+airTempF = 77.0 # only used to solve winding temperature
+windingTempF = 176.0 # None = solve for it (slower)
+runTimeS = None # with windingTempF = None, None = fully warmed up
 
 # Test Parameters
 speedsMph = [0, 20, 40, 60, 80] # at full throttle
