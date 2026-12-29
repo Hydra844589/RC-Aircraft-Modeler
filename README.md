@@ -54,7 +54,7 @@ Each row of the turn table has a status:
 `over g limit` More load than `maxLoadFactor` allows
 
 Limits
-- Certain settings ` have a large effect. `dragCrudFactor` and `fuselageCd` matter most for top speed and range.
+- Certain settings have a large effect. `dragCrudFactor` and `fuselageCd` matter most for top speed and range.
 - The motor model has not been checked against a thrust stand yet (I plan to build a setup at some point and will update this page once verified). Motor inductance matters most, it is estimated from the datasheet so measure it if you can. Enter half of an LCR meter reading across two motor wires.
 - Drag rises at low lift, this is included from the XFOIL polars.
 - Range is for still air, after takeoff and climb.
