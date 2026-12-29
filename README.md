@@ -125,7 +125,7 @@ Some of the modelers were compiled from another project and repurposed for this 
 - Airfoil data: XFOIL 6.99 by Mark Drela and Harold Youngren (GPL), run as a separate program
 - Wind tunnel comparison: Selig et al., *Summary of Low-Speed Airfoil Data, Vol. 1*, UIUC Low-Speed Airfoil Tests
 - Prop data: APC Propellers performance files
-and a dozen other areas I can't remember and don't feel like listing
+- About a dozen other areas I can't remember and don't feel like listing
 
 If you have any comments, questions, or suggestions, feel free to email me at hydra@draconis-systems.com
 Thanks for reading :D
