@@ -108,7 +108,7 @@ $$
 ## Limits
 
 - Certain settings have a large effect. `dragCrudFactor` and `fuselageCd` matter most for top speed and range.
-- The motor model has not been checked against a thrust stand yet, I plan to do this at some point and will update accodingly. Motor inductance matters most, it is estimated from the d so measure it if you can. Enter half of an LCR meter reading across two motor wires.
+- The motor model has not been checked against a thrust stand yet, I plan to do this at some point and will update accodingly. Motor inductance matters most, it is estimated from the data sheet so measure it if you can. Enter half of an LCR meter reading across two motor wires.
 - Drag rises at low lift, as in fast flight, and this is included from the XFOIL polars.
 - Range is for still air, after takeoff and climb.
 - XFOIL tends to predict too much maximum lift. For the SD7032 it is 4-7% above UIUC wind tunnel tests, so `clMaxFactor` lowers it by 5%.
