@@ -62,6 +62,7 @@ motorPoles = 14 # number of magnets
 motorInductanceUh = 0.0 # half of an LCR reading across two motor wires, 0 = estimate it
 windingTempF = 176.0 # estimate
 propTorqueFactor = 1.0 # 1.0 = APC data as published
+#Can disable some of these in \model\BldcMotorModeler.py
 
 # speed controller
 escDrive = "sixStep" # "sixStep" for most RC ESCs, "sine" for FOC
