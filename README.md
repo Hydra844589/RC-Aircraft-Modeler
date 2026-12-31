@@ -33,6 +33,7 @@ Edit only the settings in `RunAircraft.py`. Every setting is at the top, with un
 5. **Airfoil Selection:** give a `.dat` coordinate file or a 4 digit NACA name such as `"NACA 2412"`. See below.
 6. **Fuselage drag:** enter an area and drag coefficient, or point `fuselageDragCsv` at an ANSYS or OpenVSP file.
 
+Note the motor modeler is quite detailed, you can disable some of the parameters to simplify settings in the BLDC Motor Modeler Script
 Change `aircraftName` to keep results from different setups.
 
 ## Airfoils and XFOIL
