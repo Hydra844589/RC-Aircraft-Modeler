@@ -21,6 +21,7 @@ cellVoltTable = [3.27, 3.61, 3.69, 3.73, 3.77, 3.79, 3.82, 3.87, 3.92, 4.02, 4.1
 # inputs
 @dataclass
 class Effects:
+    #For beginners, you can disable these effects if you don't know or don't want to consider
     temperature: bool = True
     wiring: bool = True
     batterySag: bool = True
